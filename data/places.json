@@ -1,0 +1,517 @@
+{
+ "capture": "20200407213630",
+ "original": "https://stories.usaid.gov/wp-content/uploads/usaidmap/usaidmap.json",
+ "story_pins": 50,
+ "places": [
+  {
+   "place": "Albania",
+   "id": "what-usaid-is-doing-in-albania",
+   "text": "USAID established an LGBT shelter in Albania - the first of its kind anywhere in the Balkans."
+  },
+  {
+   "place": "Albania",
+   "id": "what-usaid-is-doing-in-albania-2",
+   "text": "On every $1 used to support lending to Albanian farmers, USAID stimulates $13.60 of agricultural investment."
+  },
+  {
+   "place": "Albania",
+   "id": "what-usaid-is-doing-in-albania-3",
+   "text": "USAID helped reduce the number of local governments in Albania from 381 to 61, improving crucial services."
+  },
+  {
+   "place": "Albania",
+   "id": "what-usaid-is-doing-in-albania-4",
+   "text": "80% of all court hearings in Albania are recorded using USAID-installed technology, increasing transparency."
+  },
+  {
+   "place": "Angola",
+   "id": "what-usaid-is-doing-in-angola",
+   "text": "Thanks to USAID assistance, 2016 marks five years of no new polio cases in Angola."
+  },
+  {
+   "place": "Armenia",
+   "id": "what-usaid-is-doing-in-armenia",
+   "text": "USAID has trained a quarter of Armenia’s primary care doctors."
+  },
+  {
+   "place": "Armenia",
+   "id": "what-usaid-is-doing-in-armenia-1",
+   "text": "USAID equipped and renovated 2/3 of Armenia’s neediest rural health facilities to help extend free health care."
+  },
+  {
+   "place": "Armenia",
+   "id": "what-usaid-is-doing-in-armenia-3",
+   "text": "USAID support to Armenia’s IT, tourism and pharmaceutical sectors increased productivity by nearly ⅓ over 5 years."
+  },
+  {
+   "place": "Armenia",
+   "id": "what-usaid-is-doing-in-armenia-4",
+   "text": "USAID energy efficiency projects help 50,000 Armenians save over $220,000 in water expenses each year."
+  },
+  {
+   "place": "Azerbaijan",
+   "id": "what-usaid-is-doing-in-azerbaijan",
+   "text": "Since 2011, USAID supported 79 communities in Azerbaijan with 90 infrastructure projects."
+  },
+  {
+   "place": "Burkina Faso",
+   "id": "usaid-burkina-faso",
+   "text": "In Burkina Faso, USAID provided 400,000 bed nets and 4 million malaria tests through PMI."
+  },
+  {
+   "place": "Cambodia",
+   "id": "what-usaid-is-doing-in-cambodia-3",
+   "text": "131,000 babies in Cambodia were delivered by USAID-trained birth attendants in a single year."
+  },
+  {
+   "place": "Colombia",
+   "id": "what-usaid-is-doing-in-colombia-1",
+   "text": "2 million tons of CO2 are sequestered in Colombia annually, thanks to USAID assistance."
+  },
+  {
+   "place": "Colombia",
+   "id": "what-usaid-is-doing-in-colombia-2",
+   "text": "Last year, USAID helped reintegrate over 7,000 demobilized ex-combatants in Colombia."
+  },
+  {
+   "place": "Colombia",
+   "id": "what-usaid-is-doing-in-colombia-3",
+   "text": "In 2014, USAID supported Government of Colombia efforts to assist over 7 million victims of the internal armed conflict."
+  },
+  {
+   "place": "Colombia",
+   "id": "what-usaid-is-doing-in-colombia-4",
+   "text": "With USAID help, 1,500 acres degraded by mining were turned into commercial forestry plantations in Colombia in 2014."
+  },
+  {
+   "place": "Côte d’Ivoire",
+   "id": "usaid-cote-divoire",
+   "text": "In Côte d'Ivoire, USAID peace campaigns reached 10K people through concerts, radio spots and plays."
+  },
+  {
+   "place": "Democratic Republic of the Congo",
+   "id": "what-usaid-is-doing-in-drc-3",
+   "text": "280 artisanal mines have become free from child labor and conflict with USAID’s help since 2012."
+  },
+  {
+   "place": "Djibouti",
+   "id": "what-usaid-is-doing-in-djibouti",
+   "text": "Thanks to USAID support, new regulations in Djibouti will enable private-sector power production."
+  },
+  {
+   "place": "Egypt",
+   "id": "what-usaid-is-doing-in-egypt-1",
+   "text": "USAID helped eliminate polio in Egypt in 2006. Today we support immunization campaigns to keep Egypt polio-free."
+  },
+  {
+   "place": "Egypt",
+   "id": "what-usaid-is-doing-in-egypt-2",
+   "text": "At least 1.5 million girls in Egypt can read and write better thanks to USAID's support for early-grade reading."
+  },
+  {
+   "place": "Egypt",
+   "id": "what-usaid-is-doing-in-egypt-3",
+   "text": "Over 25.5M Egyptians have clean water and sanitation thanks to USAID-funded facilities."
+  },
+  {
+   "place": "Egypt",
+   "id": "what-usaid-is-doing-in-egypt-4",
+   "text": "Since 2011, USAID has helped over 65,000 Egyptians, including 14,000 women, find new or better jobs."
+  },
+  {
+   "place": "Egypt",
+   "id": "what-usaid-is-doing-in-egypt-5",
+   "text": "USAID funded the 1st reality TV show about entrepreneurship in Egypt. 2 million + people tuned in to watch!"
+  },
+  {
+   "place": "El Salvador",
+   "id": "what-usaid-is-doing-in-el-salvador-1",
+   "text": "In areas where USAID has supported community policing in El Salvador, murder rates have fallen by roughly ⅓."
+  },
+  {
+   "place": "El Salvador",
+   "id": "what-usaid-is-doing-in-el-salvador-2",
+   "text": "USAID support to outreach centers in El Salvador is giving 25,000 vulnerable youth alternatives to lives of crime and violence."
+  },
+  {
+   "place": "El Salvador",
+   "id": "what-usaid-is-doing-in-el-salvador-3",
+   "text": "With USAID assistance, El Salvador’s yearly tax revenues rose from 6% to 15% of GDP from 2002 to 2014."
+  },
+  {
+   "place": "El Salvador",
+   "id": "what-usaid-is-doing-in-el-salvador-4",
+   "text": "USAID gives 600,000 Salvadoran secondary students in high-crime communities quality education in safe schools."
+  },
+  {
+   "place": "El Salvador",
+   "id": "what-usaid-is-doing-in-el-salvador-5",
+   "text": "Over 20,000 vulnerable Salvadoran youth have jobs after completing USAID vocational and life-skills training."
+  },
+  {
+   "place": "Ethiopia",
+   "id": "what-usaid-is-doing-in-ethiopia-1",
+   "text": "During the 2016 drought, USAID provided lifesaving food assistance to 4.5 million Ethiopians."
+  },
+  {
+   "place": "Georgia",
+   "id": "what-usaid-is-doing-in-georgia-3",
+   "text": "Georgia has held 4 free, fair and well-administered elections in 4 years, thanks in part to USAID."
+  },
+  {
+   "place": "Ghana",
+   "id": "what-usaid-is-doing-in-ghana-3",
+   "text": "In 2016, USAID trained 6,000 educators to improve reading performance in Ghana’s primary schools"
+  },
+  {
+   "place": "Guatemala",
+   "id": "what-is-usaid-doing-in-guatemala-2",
+   "text": "Last year, USAID reduced illegal drug sales and extortion by 50% in target high-crime Guatemalan communities."
+  },
+  {
+   "place": "Guatemala",
+   "id": "what-usaid-is-doing-in-guatemala",
+   "text": "USAID helped Guatemala’s Government lift 160,000 individuals out of poverty in a single year."
+  },
+  {
+   "place": "Guatemala",
+   "id": "what-usaid-is-doing-in-guatemala-1",
+   "text": "In 2014, USAID supported over 17,000 Guatemalan small-scale farmers in generating over $28 million in sales."
+  },
+  {
+   "place": "Guatemala",
+   "id": "what-usaid-is-doing-in-guatemala-4",
+   "text": "In 2014, USAID conserved nearly 1.5 million acres of protected areas in Guatemala."
+  },
+  {
+   "place": "Guinea",
+   "id": "what-usaid-is-doing-in-guinea",
+   "text": "To restore confidence in health services in Guinea USAID supported the rehab of 8 health facilities."
+  },
+  {
+   "place": "Haiti",
+   "id": "hermines-hopes",
+   "text": "See what USAID is doing in Haiti to develop the country’s private sector"
+  },
+  {
+   "place": "Haiti",
+   "id": "what-usaid-is-doing-in-haiti",
+   "text": "USAID & Feed the Future have helped plant 6 million trees in Haiti, protecting 86,000 acres from mudslides."
+  },
+  {
+   "place": "Haiti",
+   "id": "what-usaid-is-doing-in-haiti-1",
+   "text": "USAID has reduced CO2 emissions by helping 118,000 Haitians switch to clean-energy cookstoves."
+  },
+  {
+   "place": "Haiti",
+   "id": "what-usaid-is-doing-in-haiti-3",
+   "text": "USAID provides access to healthcare to nearly 50 percent of the Haitian population."
+  },
+  {
+   "place": "Honduras",
+   "id": "what-usaid-is-doing-in-honduras-2",
+   "text": "In three years, USAID helped almost 23,000 Honduran families increase their incomes by 103%."
+  },
+  {
+   "place": "India",
+   "id": "what-usaid-is-doing-in-india-3",
+   "text": "In India, 75,000 women have access to safe toilets due to USAID’s efforts."
+  },
+  {
+   "place": "Indonesia",
+   "id": "what-usaid-is-doing-in-indonesia-4",
+   "text": "USAID helped 100K Indonesian mothers & newborns get quicker access to emergency care with new app."
+  },
+  {
+   "place": "Jamaica",
+   "id": "what-usaid-is-doing-in-jamaica-1",
+   "text": "In Jamaica, USAID supported the design of an innovative drought-prediction tool that benefits close to 40 million people."
+  },
+  {
+   "place": "Jamaica",
+   "id": "what-usaid-is-doing-in-jamaica-2",
+   "text": "Through PEPFAR and USAID, over 63,000 Jamaicans received HIV counseling and testing in a single year."
+  },
+  {
+   "place": "Jamaica",
+   "id": "what-usaid-is-doing-in-jamaica-3",
+   "text": "The U.S. Government gave anti-corruption training to 260 Jamaican officials in two years."
+  },
+  {
+   "place": "Jamaica",
+   "id": "what-usaid-is-doing-in-jamaica-4",
+   "text": "Our work in climate-smart agriculture is helping Jamaican farmers boost their production by a third."
+  },
+  {
+   "place": "Jordan",
+   "id": "what-usaid-is-doing-in-jordan-3",
+   "text": "USAID helped establish Jordan’s first women’s caucus in Parliament."
+  },
+  {
+   "place": "Kenya",
+   "id": "what-usaid-is-doing-in-kenya-4",
+   "text": "In 2015, elephant and rhino poaching was reduced 46% in Kenya conservancies supported by USAID."
+  },
+  {
+   "place": "Kosovo",
+   "id": "what-usaid-is-doing-in-kosovo-1",
+   "text": "For the first time in Kosovo, 200 people with disabilities were trained as elections monitors with assistance from USAID."
+  },
+  {
+   "place": "Kosovo",
+   "id": "what-usaid-is-doing-in-kosovo-2",
+   "text": "USAID helped privatize an energy provider in Kosovo and double its revenue by improving billing and collection."
+  },
+  {
+   "place": "Kosovo",
+   "id": "what-usaid-is-doing-in-kosovo-3",
+   "text": "In Kosovo, USAID introduced new crops and techniques to increase income per hectare planted."
+  },
+  {
+   "place": "Laos",
+   "id": "what-usaid-is-doing-in-laos-2",
+   "text": "USAID helped Laos pass intellectual property rights legislation to meet international standards."
+  },
+  {
+   "place": "Lesotho",
+   "id": "what-usaid-is-doing-in-lesotho",
+   "text": "In Lesotho, USAID helped facilitate $24 million in new garment export deals to the U.S."
+  },
+  {
+   "place": "Liberia",
+   "id": "what-usaid-is-doing-in-liberia-4",
+   "text": "With USAID’s support, 70,000 Liberian farmers improved their yields by using new technologies."
+  },
+  {
+   "place": "Macedonia",
+   "id": "what-usaid-is-doing-in-macedonia-1",
+   "text": "USAID is supporting inter-ethnic interaction in every primary and secondary school in Macedonia."
+  },
+  {
+   "place": "Macedonia",
+   "id": "what-usaid-is-doing-in-macedonia-2",
+   "text": "With USAID support, Macedonian dairy farmers using drip irrigation to water their corn can now feed 4X as many cows."
+  },
+  {
+   "place": "Macedonia",
+   "id": "what-usaid-is-doing-in-macedonia-3",
+   "text": "Through USAID-backed energy upgrades, more than 600 Macedonian families have cut their energy use and costs by 40%."
+  },
+  {
+   "place": "Macedonia",
+   "id": "what-usaid-is-doing-in-macedonia-4",
+   "text": "USAID established an independent news portal in Macedonia to enable reliable reporting and encourage public dialogue."
+  },
+  {
+   "place": "Madagascar",
+   "id": "what-usaid-is-doing-in-madagascar-1",
+   "text": "Bed nets and indoor spraying helped protect 11.4 million Malagasy people from malaria in 2016"
+  },
+  {
+   "place": "Malawi",
+   "id": "what-usaid-is-doing-in-malawi-1",
+   "text": "In 2016 alone, more than 300,000 children in Malawi were immunized -- with USAID’s support."
+  },
+  {
+   "place": "Mali",
+   "id": "what-usaid-is-doing-in-mali",
+   "text": "Since 2015, 5,000+ children have returned to school in conflict-affected Mali with USAID support."
+  },
+  {
+   "place": "Moldova",
+   "id": "what-usaid-is-doing-in-moldova-1",
+   "text": "USAID helped set up Moldova’s National Office for Wine and Vine, launched the ‘Wine of Moldova’ brand"
+  },
+  {
+   "place": "Moldova",
+   "id": "what-usaid-is-doing-in-moldova-2",
+   "text": "With USAID’s help, Moldovans can now access tax info online, reducing potential corruption"
+  },
+  {
+   "place": "Moldova",
+   "id": "what-usaid-is-doing-in-moldova-4",
+   "text": "USAID supported national campaign to showcase Made in Moldova apparel, generating $7M of new sales"
+  },
+  {
+   "place": "Moldova",
+   "id": "what-usaid-is-doing-in-moldova-5",
+   "text": "USAID helped Moldova launch an online system allowing businesses to submit customs declarations."
+  },
+  {
+   "place": "Mozambique",
+   "id": "what-usaid-is-doing-in-mozambique-1",
+   "text": "In a single year, our education work in Mozambique helped 3rd graders read 7 times as fast."
+  },
+  {
+   "place": "Nepal",
+   "id": "what-usaid-is-doing-in-nepal-3",
+   "text": "Each year, USAID’s Vitamin A program saves the lives of approximately 15,000 Nepali children under age 5."
+  },
+  {
+   "place": "Niger",
+   "id": "what-usaid-is-doing-in-niger",
+   "text": "With USAID’s help, 36K farmers in Niger use improved techniques to increase crop yields."
+  },
+  {
+   "place": "Nigeria",
+   "id": "what-usaid-is-doing-in-nigeria-5",
+   "text": "Four million bed nets protect 8 million Nigerian families from malaria, thanks to U.S. PMI program."
+  },
+  {
+   "place": "Pakistan",
+   "id": "what-usaid-is-doing-in-pakistan-2",
+   "text": "USAID helped rebuild or renovate 1,000+ schools in Pakistan since 2009 – serving 190,000 students."
+  },
+  {
+   "place": "Peru",
+   "id": "what-usaid-is-doing-in-peru-1",
+   "text": "In 2.5 years, USAID helped establish over 46,000 acres of cocoa, helping connect Amazonian farmers to the chocolate industry."
+  },
+  {
+   "place": "Peru",
+   "id": "what-usaid-is-doing-in-peru-2",
+   "text": "USAID is helping bring technology to Peru’s Amazon. Thanks to our tech centers, 5,000 people now have access to the internet."
+  },
+  {
+   "place": "Peru",
+   "id": "what-usaid-is-doing-in-peru-3",
+   "text": "USAID is helping Peru manage 4.2 million acres of land more efficiently and sustainably."
+  },
+  {
+   "place": "Philippines",
+   "id": "what-usaid-is-doing-in-the-philippines-4",
+   "text": "USAID support in Philippines led to more tax returns e-filed in 2016, adding $6 billion in revenue."
+  },
+  {
+   "place": "Senegal",
+   "id": "what-usaid-is-doing-in-senegal-3-2",
+   "text": "With USAID support, Senegal has seen under-5 child mortality drop by half in a decade."
+  },
+  {
+   "place": "Senegal",
+   "id": "what-usaid-is-doing-in-senegal-4",
+   "text": "Malaria in Senegal is down to just 1% thanks to USAID-supported bed nets and medicine"
+  },
+  {
+   "place": "Sierra Leone",
+   "id": "usaid-sierra-leone",
+   "text": "After USAID training, 39 women are political aspirants in upcoming local elections in Sierra Leone."
+  },
+  {
+   "place": "Somalia",
+   "id": "what-usaid-is-doing-in-somalia",
+   "text": "With USAID’s support, 21,000 children in Somalia are getting a quality secondary school education."
+  },
+  {
+   "place": "South Africa",
+   "id": "what-usaid-is-doing-in-south-africa-3",
+   "text": "Last year USAID and PEPFAR treated and supported 3.4 million HIV-positive South Africans."
+  },
+  {
+   "place": "South Sudan",
+   "id": "what-usaid-is-doing-in-south-sudan-3",
+   "text": "USAID’s food assistance has helped avert famine in South Sudan since 2014, saving lives."
+  },
+  {
+   "place": "Sri Lanka",
+   "id": "what-usaid-is-doing-in-sri-lanka-2",
+   "text": "USAID supported the development & local manufacture of an affordable prosthetic foot in Sri Lanka."
+  },
+  {
+   "place": "Sudan",
+   "id": "what-usaid-is-doing-in-north-sudan",
+   "text": "Over 2 years, USAID has supported over 200 Sudanese youth in conflict areas with job training."
+  },
+  {
+   "place": "Sudan",
+   "id": "what-usaid-is-doing-in-sudan-1",
+   "text": "USAID helps displaced people in Sudan with medical treatment & maternal health services."
+  },
+  {
+   "place": "Swaziland",
+   "id": "what-usaid-is-doing-in-swaziland",
+   "text": "In 2016, USAID ensured that 50,000 HIV-positive individuals in Swaziland were on treatment."
+  },
+  {
+   "place": "Tajikistan",
+   "id": "what-usaid-is-doing-in-tajikistan-1",
+   "text": "In Tajikistan, USAID has helped increase breastfeeding rates from 39% to 69% in target areas."
+  },
+  {
+   "place": "Tanzania",
+   "id": "what-usaid-is-doing-in-tanzania",
+   "text": "USAID support to maternal/newborn health contributed to a 35% drop in infant mortality in Tanzania."
+  },
+  {
+   "place": "Thailand",
+   "id": "what-usaid-is-doing-in-thailand",
+   "text": "In Thailand, USAID programs reach 16,000 at-risk people with HIV counseling, testing & treatment."
+  },
+  {
+   "place": "Turkmenistan",
+   "id": "what-usaid-is-doing-in-turkmenistan",
+   "text": "USAID helped Turkmenistan develop modern accounting standards and train 4,000 local accountants."
+  },
+  {
+   "place": "Uganda",
+   "id": "what-usaid-is-doing-in-uganda-1",
+   "text": "USAID’s work in Uganda contributed to 86% decline in babies born with HIV between 2010 and 2015."
+  },
+  {
+   "place": "Ukraine",
+   "id": "what-usaid-is-doing-in-ukraine",
+   "text": "USAID has helped improve the diagnostic performance of 70% of Ukraine’s tuberculosis labs."
+  },
+  {
+   "place": "Ukraine",
+   "id": "what-usaid-is-doing-in-ukraine-2",
+   "text": "A USAID-supported civil society coalition developed 47 reform proposals that later became law."
+  },
+  {
+   "place": "Uzbekistan",
+   "id": "what-usaid-is-doing-in-uzbekistan",
+   "text": "USAID supported the first nationwide Uzbekistan TB prevention program, which educated 500,000 women."
+  },
+  {
+   "place": "Vietnam",
+   "id": "what-usaid-is-doing-in-vietnam-3",
+   "text": "USAID helped Vietnam rewrite 150 laws and regulations affecting commercial activities."
+  },
+  {
+   "place": "West Bank and Gaza",
+   "id": "what-usaid-is-doing-in-the-westbank-1",
+   "text": "Last year, with USAID support, Palestinian farmers exported $24 million more worth of crops than the year before."
+  },
+  {
+   "place": "West Bank and Gaza",
+   "id": "what-usaid-is-doing-in-the-westbank-2",
+   "text": "Last year, USAID provided food assistance to 203,000 people in the West Bank and Gaza."
+  },
+  {
+   "place": "West Bank and Gaza",
+   "id": "what-usaid-is-doing-in-the-westbank-3",
+   "text": "Since 2000, USAID has constructed nearly 3,000 classrooms and renovated 2,700 more to help thousands of Palestinian students learn."
+  },
+  {
+   "place": "West Bank and Gaza",
+   "id": "what-usaid-is-doing-in-the-westbank-4",
+   "text": "USAID supports ¼ of all West Bank strawberry growers and all West Bank carrot farmers."
+  },
+  {
+   "place": "West Bank and Gaza",
+   "id": "what-usaid-is-doing-in-the-westbank-5",
+   "text": "After a single year of USAID agriculture support, West Bank farmers harvest 9 times as many carrots as before."
+  },
+  {
+   "place": "Zambia",
+   "id": "what-usaid-is-doing-in-zambia-2",
+   "text": "Almost 50% fewer mothers die in Zambia when they give birth in USAID-supported clinics."
+  },
+  {
+   "place": "Zimbabwe",
+   "id": "what-usaid-is-doing-in-zimbabwe-2",
+   "text": "USAID helped prevent malnutrition among 48,000 Zimbabwean children under 2 years of age in a single year."
+  }
+ ]
+}
