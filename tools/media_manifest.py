@@ -20,7 +20,7 @@ def main():
         for name in files:
             f = os.path.join(folder, name)
             rel = os.path.relpath(f, PUB)
-            if name.endswith((".part", ".log", ".mp4")):
+            if name.endswith((".part", ".log", ".mp4", ".webm")) or "/video/" in rel:
                 continue
             try:
                 with Image.open(f) as im:

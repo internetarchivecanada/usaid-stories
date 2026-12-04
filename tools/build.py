@@ -212,6 +212,26 @@ def text_items(items, story, R):
     return "\n".join(out)
 
 
+def video_figure(vid, lead, R):
+    """The player for one saved video, with a caption that says which copy it is and whether it has sound."""
+    v = VIDEOS[vid]
+    src = "%smedia/video/%s.%s" % (R, vid, v["ext"])
+    kind = "video/webm" if v["ext"] == "webm" else "video/mp4"
+    what = "%d MB, %d seconds, %dp" % (round(v["bytes"] / 1e6), v["seconds"], v["height"])
+    quiet = (
+        "<strong>This copy has no sound.</strong> It is the only copy of this video the Wayback Machine saved; it saved it as a video-only file, "
+        "without the sound track. "
+        if not v["sound"]
+        else ""
+    )
+    return (
+        '<figure class="video" data-pagefind-ignore><video controls preload="metadata"><source src="%s" type="%s"></video>'
+        "<figcaption>%s%sThis copy was saved by the Wayback Machine on %s (%s). <a href=\"%s\">Open the video file</a>. "
+        "Captions and a description of the pictures are not part of the saved file.</figcaption></figure>"
+        % (src, kind, lead, quiet, capture_day(v["ts"]), what, src)
+    )
+
+
 def story_page(s):
     R = "../"
     cats = {g: [c for c in s["categories"] if NAMES.get(c, [""])[0] == g] for g, _, _ in GROUPS}
@@ -239,13 +259,16 @@ def story_page(s):
         % (e(s["original"].replace("https://", "")), capture_day(s["capture"]), wayback(s["capture"], s["original"]))
     )
     v = VIDEOS.get(s["video"])
-    if v:
-        body.append(
-            '<figure class="video" data-pagefind-ignore><video controls preload="metadata"><source src="%smedia/video/%s.mp4" type="video/mp4">'
-            '</video><figcaption>The video USAID published with this story on YouTube. This copy was saved by the Wayback Machine on %s (%d MB). '
-            '<a href="%smedia/video/%s.mp4">Open the video file</a></figcaption></figure>'
-            % (R, s["video"], capture_day(v["ts"]), round(v["bytes"] / 1e6), R, s["video"])
+    early = EARLIER.get(s["slug"]) if not s["video"] else None
+    if early and early["video"] in VIDEOS:
+        lead = (
+            "The copy of this page that the Wayback Machine saved on %s (<a href=\"%s\">see that copy</a>) showed this video from YouTube; "
+            "the copy saved on %s does not. "
+            % (capture_day(early["capture"]), e(wayback(early["capture"], s["original"]), quote=True), capture_day(s["capture"]))
         )
+        body.append(video_figure(early["video"], lead, R))
+    if v:
+        body.append(video_figure(s["video"], "The video USAID published with this story on YouTube. ", R))
     elif s["video"]:
         body.append('<p class="novideo" data-pagefind-ignore>This story had a video on YouTube (<a href="%s">its page in the Wayback Machine</a>). No copy of the video file was found in the Wayback Machine.</p>' % wayback("2023", "https://www.youtube.com/watch?v=" + s["video"]))
     for p in panels:
@@ -293,7 +316,7 @@ def front():
 <input id="q" name="q" type="search" autocomplete="off"><button>Search</button></form>
 <p class="yearline"><span>By year:</span> {yl} <a class="more" href="browse/">Browse by country, region, priority or focus</a></p>
 <h2 class="rule">All {len(STORIES)} stories, newest first</h2>
-{cards(newest, "")}
+{cards(newest, "", "h3")}
 """
     shell("", TITLE, DESC, body, wide=True)
 
@@ -356,25 +379,54 @@ def sitemap():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
 
 
+def invalid(s):
+    """Why a story record must not be used, or '' when it fits. The records come from saved web pages, so every
+    field that ends up in an address or a file path is checked here, before any page is written."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", s.get("slug", "")):
+        return "slug"
+    if not re.match(r"\d{4}-\d{2}-\d{2}T", s.get("published", "")):
+        return "date"
+    if not re.fullmatch(r"\d{14}", s.get("capture", "")):
+        return "capture timestamp"
+    if s.get("video") and not re.fullmatch(r"[\w-]{11}", s["video"]):
+        return "video"
+    if any(not re.fullmatch(r"[a-z0-9-]+", c) for c in s.get("categories", [])):
+        return "category"
+    if not s.get("title"):
+        return "title"
+    return ""
+
+
 def main():
-    global STORIES, BY_SLUG, NAMES, SIZES, VIDEOS, NOW, STAMP, COUNTRIES, CRUMB2
+    global STORIES, BY_SLUG, NAMES, SIZES, VIDEOS, EARLIER, NOW, STAMP, COUNTRIES, CRUMB2
     data = json.load(open(os.path.join(ROOT, "data/stories.json"), encoding="utf-8"))
-    STORIES, NAMES = data["stories"], data["filter_names"]
+    STORIES, NAMES = [], data["filter_names"]
+    for s in data["stories"]:
+        why = invalid(s)
+        if why:
+            print("left out, record does not fit:", s.get("slug"), "-", why)
+        else:
+            STORIES.append(s)
     BY_SLUG = {s["slug"]: s for s in STORIES}
     SIZES = {}
     for line in open(os.path.join(ROOT, "data/media-manifest.tsv"), encoding="utf-8"):
         rel, w, h = line.rstrip("\n").split("\t")[:3]
-        SIZES[rel] = (int(w), int(h))
+        if rel.startswith("media/") and ".." not in rel.split("/"):
+            SIZES[rel] = (int(w), int(h))
     VIDEOS = {}
     copied = {}
     vc = os.path.join(ROOT, "data/videos-copied.txt")
     if os.path.exists(vc):
         for line in open(vc, encoding="utf-8"):
-            copied[line.split()[0]] = int(line.split()[1])
+            vid, size, secs, ext, sound, height = line.split()
+            if ext in ("mp4", "webm") and re.fullmatch(r"[\w-]{11}", vid):
+                copied[vid] = {"bytes": int(size), "seconds": int(secs), "ext": ext, "sound": sound == "1", "height": int(height)}
     for line in open(os.path.join(ROOT, "data/videos.tsv"), encoding="utf-8"):
-        vid, ts, size = line.split()[:3]
+        vid, ts = line.split()[:2]
         if vid in copied:
-            VIDEOS[vid] = {"ts": ts, "bytes": copied[vid]}
+            VIDEOS[vid] = dict(copied[vid], ts=ts)
+    ep = os.path.join(ROOT, "data/earlier-video.json")
+    EARLIER = json.load(open(ep, encoding="utf-8")) if os.path.exists(ep) else {}
     CRUMB2 = '<p class="kicker"><a href="../../">USAID Stories</a> · <a href="../../browse/">Browse</a></p>'
     cpath = os.path.join(ROOT, "data/countries.json")
     by_country = json.load(open(cpath, encoding="utf-8")) if os.path.exists(cpath) else {}
@@ -391,7 +443,7 @@ def main():
     stamp_file = os.path.join(ROOT, "data/last-updated.txt")
     if "--stamp" in sys.argv or not os.path.exists(stamp_file):
         open(stamp_file, "w").write(datetime.datetime.now(ZoneInfo("America/Los_Angeles")).replace(second=0, microsecond=0).isoformat() + "\n")
-    NOW = datetime.datetime.fromisoformat(open(stamp_file).read().strip())
+    NOW = datetime.datetime.fromisoformat(open(stamp_file).read().strip()).astimezone(ZoneInfo("America/Los_Angeles"))
     STAMP = "%s %d, %d, %d:%02d %s %s" % (MONTHS[NOW.month - 1], NOW.day, NOW.year, (NOW.hour % 12) or 12, NOW.minute, "AM" if NOW.hour < 12 else "PM", NOW.tzname())
     front()
     for s in STORIES:

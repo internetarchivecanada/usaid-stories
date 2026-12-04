@@ -13,9 +13,17 @@ def about(b):
     shown = sum(1 for s in S for p in s["panels"] for it in p["items"] if it["t"] == "photo" and b.media_rel(it["src"]))
     lost = [(s["title"], sum(1 for p in s["panels"] for it in p["items"] if it["t"] == "photo" and not b.media_rel(it["src"]))) for s in S]
     lost = [(t, k) for t, k in lost if k]
-    with_video = [s for s in S if s["video"] in b.VIDEOS]
+    def vids(s):
+        return [x for x in (s["video"], b.EARLIER.get(s["slug"], {}).get("video", "")) if x in b.VIDEOS]
+
+    silent = sorted({x for s in S for x in vids(s) if not b.VIDEOS[x]["sound"]})
+    with_sound = sum(1 for s in S for x in vids(s)[:1] if b.VIDEOS[x]["sound"])
+    silent_note = ("The other %d were saved only as video-only files, with no sound track, so they play without sound; each says so under the player: %s."
+                   % (len(silent), ", ".join("<a href=\"../%s/\">%s</a>" % (s["slug"], e(s["title"])) for s in S if any(x in silent for x in vids(s))))) if silent else ""
+    with_video = [s for s in S if s["video"] in b.VIDEOS or (s["slug"] in b.EARLIER and b.EARLIER[s["slug"]]["video"] in b.VIDEOS)]
     no_copy = [s for s in S if s["video"] and s["video"] not in b.VIDEOS]
-    no_panel = [s for s in S if not s["video"]]
+    no_panel = [s for s in S if not s["video"] and s["slug"] not in b.EARLIER]
+    earlier = [s for s in S if s["slug"] in b.EARLIER]
     first, last = min(s["published"] for s in S), max(s["published"] for s in S)
     late = sum(1 for s in S if s["capture"][:6] in ("202307", "202308", "202309"))
     others = [s for s in S if s["capture"][:6] not in ("202307", "202308", "202309")]
@@ -29,6 +37,9 @@ def about(b):
         missing.append("<li>The video for %s: the Wayback Machine has the video’s YouTube page but no copy of the video file. The story links to that page.</li>" % names(no_copy))
     if no_panel:
         missing.append("<li>%s: the saved page has no video. %s</li>" % (names(no_panel), b.NO_PANEL_NOTE))
+    for s in earlier:
+        missing.append("<li>“%s”: the copy of the page saved on %s has no video, but the copy saved on %s had one. The story shows that video, with a note.</li>"
+                       % (e(s["title"]), b.capture_day(s["capture"]), b.capture_day(b.EARLIER[s["slug"]]["capture"])))
     places = "<li><strong>The map.</strong> The site’s interactive map is not rebuilt. Its statements of results are listed as text on the <a href=\"../places/\">Places</a> page.</li>" if b.PLACES else "<li><strong>The map.</strong> The site’s interactive map is not rebuilt.</li>"
     body = f"""<div class="prose">
 <h1>About this rebuild</h1>
@@ -49,15 +60,15 @@ def about(b):
 <ul>
 <li><strong>The stories.</strong> Each story is rebuilt from one saved copy of its page. The copy is named and linked near the top of the story, so anyone can compare our page with the page as it was saved. For {late} of the {n} stories that copy is from July, August or September 2023, the last weeks the site worked. {"".join("“%s” was saved once, on %s." % (e(s["title"]), b.capture_day(s["capture"])) for s in others)}</li>
 <li><strong>The photos.</strong> The photos are the Wayback Machine’s saved copies of the picture files on stories.usaid.gov.</li>
-<li><strong>The videos.</strong> USAID published each story’s video on YouTube. The video files here are the Wayback Machine’s saved copies of those videos; the date each was saved is given under the player.</li>
+<li><strong>The videos.</strong> USAID published each story’s video on YouTube. The video files here are the Wayback Machine’s saved copies of those videos; the date each was saved, and its size and picture quality, are given under the player. {with_sound} of the {len(with_video)} have sound. {silent_note}</li>
 <li><strong>The list of what was saved.</strong> The addresses saved from stories.usaid.gov were listed from the Wayback Machine’s index on November 27, 2026, for the <a href="https://wayback-labs.sf.archive.org/usaid/">USAID Website Explorer</a>. The pages, photos and videos were copied on December 3, 2026.</li>
 </ul>
 
 <h2 id="retired">What happened to stories.usaid.gov</h2>
 <p>USAID itself retired this site, more than a year before January 20, 2025. What the Wayback Machine’s copies of the home page show:</p>
 <ul>
-<li><strong>September 27, 2023:</strong> the last saved copy of the working home page (<a href="https://web.archive.org/web/20230927184430/https://stories.usaid.gov/">see it</a>).</li>
-<li><strong>October 11, 2023:</strong> the next saved copy is a short page that forwards visitors to www.usaid.gov/stories (<a href="https://web.archive.org/web/20231011003307/https://stories.usaid.gov/">see it</a>). No later copy in the Wayback Machine’s index is a full page.</li>
+<li><strong>September 27, 2023:</strong> the last saved copy of the working home page (<a href="https://web.archive.org/web/20230927184430/https://stories.usaid.gov/">see the copy of September 27, 2023</a>).</li>
+<li><strong>October 11, 2023:</strong> the next saved copy is a short page that forwards visitors to www.usaid.gov/stories (<a href="https://web.archive.org/web/20231011003307/https://stories.usaid.gov/">see the copy of October 11, 2023</a>). No later copy in the Wayback Machine’s index is a full page.</li>
 <li><strong>November 29, 2026:</strong> when we checked, the name stories.usaid.gov no longer existed.</li>
 </ul>
 <p>We did not check whether USAID republished these stories at www.usaid.gov/stories.</p>

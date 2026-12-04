@@ -4,3 +4,5 @@ public/media/
 __pycache__/
 *.part
 .DS_Store
+logs/
+._*
