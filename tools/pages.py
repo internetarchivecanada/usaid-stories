@@ -60,7 +60,6 @@ def about(b):
 <ul>
 <li><strong>The stories.</strong> Each story is rebuilt from one saved copy of its page. The copy is named and linked near the top of the story, so anyone can compare our page with the page as it was saved. For {late} of the {n} stories that copy is from July, August or September 2023, the last weeks the site worked. {"".join("“%s” was saved once, on %s." % (e(s["title"]), b.capture_day(s["capture"])) for s in others)}</li>
 <li><strong>The photos.</strong> The photos are the Wayback Machine’s saved copies of the picture files on stories.usaid.gov.</li>
-<li><strong>Photo descriptions.</strong> Many photos had no description of their own on the original site. For those, the descriptions read aloud by screen readers were written afterwards by Claude, an AI model made by Anthropic, from looking at each photo, at the direction of Mark Graham. They say what is visible, do not name people, and may contain mistakes.</li>
 <li><strong>The videos.</strong> USAID published each story’s video on YouTube. The video files here are the Wayback Machine’s saved copies of those videos; the date each was saved, and its size and picture quality, are given under the player. {with_sound} of the {len(with_video)} have sound. {silent_note}</li>
 <li><strong>The list of what was saved.</strong> The addresses saved from stories.usaid.gov were listed from the Wayback Machine’s index on November 27, 2026, for the <a href="https://wayback-labs.sf.archive.org/usaid/">USAID Website Explorer</a>. The pages, photos and videos were copied on December 3, 2026.</li>
 </ul>
@@ -77,7 +76,7 @@ def about(b):
 <h2 id="different">What is different from the original</h2>
 <ul>
 <li><strong>The layout.</strong> On the original site each story was a pile of full-screen panels moved by a scrolling script. Here each story is one plain page. The panels are in their original order, with each panel’s text and photos kept together, and the photos are shown whole.</li>
-<li><strong>Photo descriptions.</strong> USAID published the photos as page backgrounds, with no descriptions. We have not written any. Each photo is labeled with its place in the story, such as “Photo 3 of 20”.</li>
+<li><strong>Photo descriptions.</strong> USAID published the photos as page backgrounds, with no descriptions. The descriptions read aloud by screen readers were written afterwards by Claude, an AI model made by Anthropic, from looking at each photo, at the direction of Mark Graham. They say what is visible, do not name people, and may contain mistakes.</li>
 <li><strong>Links.</strong> A link to another story opens that story here. Any other link opens the Wayback Machine’s copy of the linked page from about the time the story was published.</li>
 <li><strong>Countries.</strong> USAID grouped stories by region, not by country. The country lists are ours, made by reading each story.</li>
 <li><strong>Left out.</strong> The email sign-up form, the share buttons and the site’s own search.</li>
