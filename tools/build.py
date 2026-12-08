@@ -176,6 +176,10 @@ def cards(stories, R, level="h2"):
     return "\n".join(out)
 
 
+ALT = {}  # photo path -> description written for it (data/alt.json)
+NEED = set()  # photos still on the generic description (data/alt-needed.tsv)
+
+
 def figure_grid(photos, story, R, counter):
     figs = []
     for src in photos:
@@ -184,7 +188,8 @@ def figure_grid(photos, story, R, counter):
         if not rel:
             figs.append('<p class="nophoto">A photo shown here on the original page was not saved.</p>')
             continue
-        alt = "Photo %d of %d from “%s”" % (counter[0], story["n_photos"], story["title"])
+        NEED.add(rel)
+        alt = ALT.get(rel) or "Photo %d of %d from “%s”" % (counter[0], story["n_photos"], story["title"])
         figs.append('<img src="%s%s" alt="%s"%s loading="lazy">' % (R, url_path(rel), e(alt, quote=True), size_of(rel)))
     if not figs:
         return ""
@@ -408,6 +413,9 @@ def main():
         else:
             STORIES.append(s)
     BY_SLUG = {s["slug"]: s for s in STORIES}
+    ap = os.path.join(ROOT, "data/alt.json")
+    if os.path.exists(ap):
+        ALT.update(json.load(open(ap, encoding="utf-8")))
     SIZES = {}
     for line in open(os.path.join(ROOT, "data/media-manifest.tsv"), encoding="utf-8"):
         rel, w, h = line.rstrip("\n").split("\t")[:3]
@@ -455,7 +463,8 @@ def main():
     pages.build(sys.modules[__name__])
     not_found()
     sitemap()
-    print("wrote", len(written), "pages")
+    open(os.path.join(ROOT, "data/alt-needed.tsv"), "w", encoding="utf-8").write("".join(r + "\n" for r in sorted(NEED if not ALT else NEED - set(ALT))))
+    print("wrote", len(written), "pages;", len(ALT), "photos with a written description")
 
 
 if __name__ == "__main__":
